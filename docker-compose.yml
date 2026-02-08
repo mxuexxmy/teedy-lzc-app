@@ -1,0 +1,42 @@
+version: '3'
+services:
+  teedy-server:
+    image: sismics/docs:v1.11
+    ports:
+      - 8080:8080
+    environment:
+      DOCS_BASE_URL: "https://docs.example.com"
+      DOCS_ADMIN_EMAIL_INIT: "admin@example.com"
+      DOCS_ADMIN_PASSWORD_INIT: "$$2a$$05$$PcMNUbJvsk7QHFSfEIDaIOjk1VI9/E7IPjTKx.jkjPxkx2EOKSoPS"
+      DATABASE_URL: "jdbc:postgresql://teedy-db:5432/teedy"
+      DATABASE_USER: "teedy_db_user"
+      DATABASE_PASSWORD: "teedy_db_password"
+      DATABASE_POOL_SIZE: "10"
+      DOCS_DEFAULT_LANGUAGE: "chi_sim"
+    volumes:
+      - ./docs/data:/data
+    networks:
+      - docker-internal
+      - internet
+    depends_on:
+      - teedy-db
+
+  teedy-db:
+    image: postgres:13.1-alpine
+    expose:
+      - 5432
+    environment:
+      POSTGRES_USER: "teedy_db_user"
+      POSTGRES_PASSWORD: "teedy_db_password"
+      POSTGRES_DB: "teedy"
+    volumes:
+      - ./docs/db:/var/lib/postgresql/data
+    networks:
+      - docker-internal
+
+networks:
+  docker-internal:
+    driver: bridge
+    internal: true
+  internet:
+    driver: bridge

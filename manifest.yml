@@ -1,0 +1,40 @@
+lzc-sdk-version: "0.1"
+name: teedy
+package: xyz.mxue.teedy
+version: 0.0.1
+description: Teedy是一个轻量级的文档管理系统，功能丰富、易于使用。
+homepage: https://github.com/sismics/docs
+author: sismics
+application:
+  subdomain: teedy
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://teedy-server.xyz.mxue.teedy.lzcapp:8080/
+services:
+  teedy-server:
+    image: registry.lazycat.cloud/mxuexxmy/sismics/docs:4533ff3038becf9d
+    environment:
+      - DOCS_BASE_URL=https://docs.example.com
+      - DOCS_ADMIN_EMAIL_INIT=admin@example.com
+      - DOCS_ADMIN_PASSWORD_INIT=$$2a$$05$$PcMNUbJvsk7QHFSfEIDaIOjk1VI9/E7IPjTKx.jkjPxkx2EOKSoPS
+      - DATABASE_URL=jdbc:postgresql://teedy-db:5432/teedy
+      - DATABASE_USER=teedy_db_user
+      - DATABASE_PASSWORD=teedy_db_password
+      - DATABASE_POOL_SIZE=10
+      - DOCS_DEFAULT_LANGUAGE=chi_sim
+    depends_on:
+      - teedy-db
+    binds:
+      - /lzcapp/var/data:/data
+  teedy-db:
+    image: registry.lazycat.cloud/mxuexxmy/library/postgres:e90025c179830bbd
+    environment:
+      - POSTGRES_USER=teedy_db_user
+      - POSTGRES_PASSWORD=teedy_db_password
+      - POSTGRES_DB=teedy
+    binds:
+      - /lzcapp/var/data:/var/lib/postgresql/data

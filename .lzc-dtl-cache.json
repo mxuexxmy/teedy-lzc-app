@@ -1,0 +1,38 @@
+{
+  "name": "teedy",
+  "package": "xyz.mxue.teedy",
+  "description": "Teedy是一个轻量级的文档管理系统，功能丰富、易于使用。",
+  "homepage": "https://github.com/sismics/docs",
+  "author": "sismics",
+  "app_features": [],
+  "subdomain": "teedy",
+  "version": "0.0.1",
+  "iconPath": "icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "teedy-server_8080_8080": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_sismics_docs_v1.11": {
+    "originalImage": "sismics/docs:v1.11",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/sismics/docs:4533ff3038becf9d",
+    "timestamp": "2025-02-26T12:23:00.899Z"
+  },
+  "teedy-server_volume_/data_action": "emptyDir",
+  "teedy-server_volume_/data_location": "app_data",
+  "image_postgres_13.1-alpine": {
+    "originalImage": "postgres:13.1-alpine",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/postgres:e90025c179830bbd",
+    "timestamp": "2025-02-26T12:23:45.552Z"
+  },
+  "teedy-db_volume_/var/lib/postgresql/data_action": "emptyDir",
+  "teedy-db_volume_/var/lib/postgresql/data_location": "app_data"
+}
